@@ -56,9 +56,17 @@ if st.button("Predict"):
         input_df[col] = value
 
     # Populate the one-hot encoded categorical features
-    input_df[f'WHO Region_{who_region}'] = 1
-    input_df[f'WHO Country Name_{who_country}'] = 1
-    input_df[f'City or Locality_{city_locality}'] = 1
+    region_col = f'WHO Region_{who_region}'
+    if region_col in input_df.columns:
+        input_df[region_col] = 1
+        
+    country_col = f'WHO Country Name_{who_country}'
+    if country_col in input_df.columns:
+        input_df[country_col] = 1
+        
+    city_col = f'City or Locality_{city_locality}'
+    if city_col in input_df.columns:
+        input_df[city_col] = 1
 
 
     # Make the prediction
